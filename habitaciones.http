@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:3000
+@token = token-de-prueba
+
+### 1. Acceder sin autenticación (debe devolver 401)
+GET {{baseUrl}}/habitaciones
+
+### 2. Listar registros con autenticación válida
+GET {{baseUrl}}/habitaciones
+Authorization: Bearer {{token}}
+
+### 3. Crear un registro válido
+POST {{baseUrl}}/habitaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "numero": "101",
+  "tipo": "Sencilla",
+  "capacidad": 2,
+  "precio_noche": 850,
+  "disponible": true,
+  "descripcion": "Habitación sencilla con vista al patio"
+}
+
+### 4. Crear un registro con datos incorrectos (debe devolver error de validación)
+POST {{baseUrl}}/habitaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "numero": "",
+  "capacidad": -1,
+  "precio_noche": -100
+}
+
+### 5. Actualizar un registro existente (cambia 1 por el id real creado)
+PATCH {{baseUrl}}/habitaciones/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "precio_noche": 950,
+  "disponible": false
+}
+
+### 6. Actualizar un registro inexistente (debe devolver 404)
+PATCH {{baseUrl}}/habitaciones/999999
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "precio_noche": 1200
+}
+
+### 7. Eliminar un registro existente (cambia 1 por el id real)
+DELETE {{baseUrl}}/habitaciones/1
+Authorization: Bearer {{token}}
+
+### 8. Eliminar un registro inexistente (debe devolver 404)
+DELETE {{baseUrl}}/habitaciones/999999
+Authorization: Bearer {{token}}

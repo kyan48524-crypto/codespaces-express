@@ -3,9 +3,17 @@
     "start": "nodemon index.js"
   },
   "dependencies": {
-    "express": "^4.22.1"
+    "express": "^4.22.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "nodemon": "^3.1.0"
-  }
+    "@types/express": "^5.0.6",
+    "@types/pg": "^8.23.1",
+    "nodemon": "^3.1.0",
+    "tsc-alias": "^1.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
 }
