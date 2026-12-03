@@ -35,7 +35,7 @@ export const habitacionesModel = {
         data.descripcion ?? "",
       ]
     );
-    return result.rows[0]!;
+    return result.rows[0] as Habitacion;
   },
 
   async update(id: number, data: ActualizarHabitacionDTO): Promise<Habitacion | null> {
@@ -57,11 +57,11 @@ export const habitacionesModel = {
     return result.rows[0] ?? null;
   },
 
-  async remove(id: number): Promise<boolean> {
+   async remove(id: number): Promise<boolean> {
     const result = await pool.query(
       "DELETE FROM public.habitaciones WHERE id = $1",
       [id]
     );
-    return (result.rowCount ?? 0) > 0;
+    return Boolean(result.rowCount && result.rowCount > 0);
   },
 };

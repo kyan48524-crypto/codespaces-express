@@ -36,7 +36,7 @@ export const habitacionesModel = {
     },
     async remove(id) {
         const result = await pool.query("DELETE FROM public.habitaciones WHERE id = $1", [id]);
-        return (result.rowCount ?? 0) > 0;
+        return Boolean(result.rowCount && result.rowCount > 0);
     },
 };
 //# sourceMappingURL=habitaciones.model.js.map
